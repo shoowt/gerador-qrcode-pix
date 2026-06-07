@@ -1,0 +1,586 @@
+/* ==========================================================================
+   ApexQR Design System & Stylesheet
+   Theme: Carbon Tech Dark & Cyber Purple / Mint
+   ========================================================================== */
+
+/* --- Variables --- */
+:root {
+    --bg-base: #0a0b0e;
+    --bg-sidebar: #101216;
+    --bg-surface: rgba(18, 20, 26, 0.6);
+    --bg-card: rgba(20, 24, 33, 0.45);
+    --bg-input: #08090c;
+    
+    --primary: #8b5cf6;
+    --primary-glow: rgba(139, 92, 246, 0.3);
+    --accent-mint: #10b981;
+    --accent-mint-glow: rgba(16, 185, 129, 0.25);
+    
+    --border-main: rgba(255, 255, 255, 0.05);
+    --border-hover: rgba(255, 255, 255, 0.12);
+    
+    --text-main: #f3f4f6;
+    --text-secondary: #9ca3af;
+    --text-muted: #4b5563;
+    
+    --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.15);
+    --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+    --shadow-purple-glow: 0 0 30px var(--primary-glow);
+    
+    --font-head: 'Outfit', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --glass-blur: blur(16px);
+}
+
+/* --- Base Rules --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-base);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+}
+
+h1, h2, h3, h4, .logo-area span {
+    font-family: var(--font-head);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+button, input, select, textarea {
+    font-family: inherit;
+    color: inherit;
+    border: none;
+    outline: none;
+}
+
+/* --- Scrollbar Customization --- */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: #0a0b0e;
+}
+::-webkit-scrollbar-thumb {
+    background: #1f2937;
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+}
+
+/* --- App Container Grid --- */
+.app-container {
+    display: grid;
+    grid-template-columns: 420px 1fr;
+    min-height: 100vh;
+}
+
+@media (max-width: 1024px) {
+    .app-container {
+        grid-template-columns: 1fr;
+    }
+    .editor-sidebar {
+        height: auto !important;
+        border-right: none !important;
+        border-bottom: 1px solid var(--border-main);
+    }
+}
+
+/* --- Editor Sidebar --- */
+.editor-sidebar {
+    background-color: var(--bg-sidebar);
+    border-right: 1px solid var(--border-main);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    position: sticky;
+    top: 0;
+}
+
+.editor-header {
+    padding: 32px 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.logo-orb {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent-mint) 100%);
+    box-shadow: 0 0 10px var(--primary-glow);
+    position: relative;
+}
+
+.logo-orb::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 6px;
+    height: 6px;
+    background-color: #ffffff;
+    border-radius: 50%;
+}
+
+.logo-area span {
+    font-size: 1.35rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #ffffff 0%, var(--text-secondary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.editor-header p {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+}
+
+/* --- Mode Tabs --- */
+.mode-tabs {
+    display: flex;
+    padding: 0 16px;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.mode-tabs .tab-btn {
+    flex: 1;
+    background-color: rgba(255, 255, 255, 0.01);
+    border: 1px solid var(--border-main);
+    padding: 12px;
+    border-radius: 8px;
+    font-family: var(--font-head);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.2s ease;
+}
+
+.mode-tabs .tab-btn:hover {
+    color: var(--text-main);
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+.mode-tabs .tab-btn.active {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff;
+    box-shadow: 0 4px 12px var(--primary-glow);
+}
+
+/* Tab input panels */
+.inputs-container {
+    padding: 0 24px;
+    margin-bottom: 24px;
+}
+
+.input-panel {
+    display: none;
+    animation: fadeInTab 0.3s ease;
+}
+
+.input-panel.active {
+    display: block;
+}
+
+@keyframes fadeInTab {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.form-group input, .form-group select, .form-group textarea {
+    padding: 12px 14px;
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-main);
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 0.88rem;
+    width: 100%;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px var(--primary-glow);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+/* --- Settings Accordion --- */
+.settings-accordion {
+    border-top: 1px solid rgba(255, 255, 255, 0.02);
+    display: flex;
+    flex-direction: column;
+}
+
+.accordion-item {
+    border-bottom: 1px solid var(--border-main);
+}
+
+.accordion-trigger {
+    width: 100%;
+    padding: 20px 24px;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-head);
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-align: left;
+}
+
+.accordion-trigger span {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.accordion-trigger span i {
+    width: 18px;
+    height: 18px;
+    color: var(--primary);
+}
+
+.accordion-trigger .chevron {
+    width: 18px;
+    height: 18px;
+    color: var(--text-secondary);
+    transition: transform 0.3s ease;
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.accordion-body {
+    padding: 0 24px 24px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.01);
+    padding-top: 16px;
+}
+
+/* Color picker row fix */
+.accordion-body input[type="color"] {
+    padding: 0;
+    height: 38px;
+    cursor: pointer;
+    background: none;
+    border: 1px solid var(--border-main);
+}
+
+/* Accordion Open state styling */
+.accordion-item.open .accordion-content {
+    max-height: 350px;
+}
+
+.accordion-item.open .accordion-trigger .chevron {
+    transform: rotate(180deg);
+}
+
+.logo-presets {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.logo-preset-btn {
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-main);
+    padding: 8px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.logo-preset-btn:hover {
+    border-color: var(--border-hover);
+}
+
+.logo-preset-btn.active {
+    border-color: var(--primary);
+    background-color: rgba(139, 92, 246, 0.08);
+    color: var(--primary);
+}
+
+/* --- Preview Workspace (Right Side) --- */
+.preview-workspace {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    gap: 32px;
+}
+
+.glass-effect {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-main);
+    border-radius: 24px;
+    box-shadow: var(--shadow-md);
+    backdrop-filter: var(--glass-blur);
+}
+
+.preview-card {
+    padding: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-lg), var(--shadow-purple-glow);
+}
+
+.canvas-frame {
+    background-color: #ffffff; /* standard high contrast background for QR Code */
+    padding: 24px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#canvas-container canvas, #canvas-container svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Export controls bar */
+.export-actions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+@media (max-width: 580px) {
+    .export-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+    .export-actions .btn {
+        width: 100%;
+    }
+}
+
+.export-format-selector {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.85rem;
+}
+
+.export-format-selector span {
+    color: var(--text-secondary);
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: var(--font-head);
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.btn-secondary {
+    background-color: var(--bg-sidebar);
+    border: 1px solid var(--border-main);
+    padding: 10px 18px;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.btn-secondary:hover {
+    color: #ffffff;
+    border-color: var(--border-hover);
+}
+
+.btn-secondary.active {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: #ffffff;
+    box-shadow: 0 4px 15px var(--primary-glow);
+}
+
+.btn-primary:hover {
+    background-color: #7c2d12; /* wait, primary hover should match electric purple, e.g. #7c3aed */
+    background-color: #7c3aed;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px var(--primary-glow);
+}
+
+.shadow-glow {
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+}
+
+.btn-lg {
+    padding: 14px 28px;
+    font-size: 1rem;
+}
+
+/* --- PIX Code Copia e Cola Panel --- */
+.pix-payload-panel {
+    width: 100%;
+    max-width: 500px;
+    padding: 24px;
+}
+
+.pix-payload-panel.glow-accent {
+    border-color: rgba(16, 185, 129, 0.2);
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.1);
+}
+
+.pix-payload-panel .panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.pix-payload-panel h4 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-secondary);
+}
+
+.pix-payload-panel .badge {
+    background-color: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+    color: var(--accent-mint);
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.pix-payload-panel .badge i {
+    width: 12px;
+    height: 12px;
+}
+
+.payload-box-wrapper {
+    display: flex;
+    gap: 12px;
+}
+
+.payload-box-wrapper textarea {
+    flex: 1;
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-main);
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    resize: none;
+    height: 60px;
+    font-family: monospace;
+}
+
+.payload-box-wrapper .btn {
+    flex-shrink: 0;
+}
+
+/* --- Toast Notification --- */
+.toast {
+    position: fixed;
+    bottom: -100px;
+    right: 24px;
+    background-color: var(--bg-sidebar);
+    border: 1px solid var(--accent-mint);
+    border-radius: 8px;
+    padding: 16px 24px;
+    box-shadow: 0 0 20px var(--accent-mint-glow);
+    z-index: 2000;
+    transition: bottom 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.toast.show {
+    bottom: 24px;
+}
+
+.toast-content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.toast-icon {
+    color: var(--accent-mint);
+    width: 24px;
+    height: 24px;
+}
+
+.toast-text h4 {
+    font-size: 0.95rem;
+    margin-bottom: 2px;
+}
+
+.toast-text p {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}

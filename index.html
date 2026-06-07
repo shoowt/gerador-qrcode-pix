@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ApexQR | Gerador & Personalizador de QR Codes e PIX</title>
+    <!-- Google Fonts: Outfit (headings/metrics) and Inter (form inputs) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- qr-code-styling.js CDN library for high-end styling features (gradients, rounded dots, vector SVGs) -->
+    <script type="text/javascript" src="https://unpkg.com/qr-code-styling@1.5.0/lib/qr-code-styling.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <!-- Controls & Editor Panel -->
+        <aside class="editor-sidebar">
+            <header class="editor-header">
+                <div class="logo-area">
+                    <div class="logo-orb"></div>
+                    <span>ApexQR</span>
+                </div>
+                <p>Ferramenta profissional útil de verdade para criação de QR Codes.</p>
+            </header>
+
+            <!-- Input Mode Selector Tabs -->
+            <div class="mode-tabs">
+                <button class="tab-btn active" data-mode="text">
+                    <i data-lucide="link"></i> Link / Texto
+                </button>
+                <button class="tab-btn" data-mode="pix">
+                    <i data-lucide="qr-code"></i> PIX Estático
+                </button>
+            </div>
+
+            <!-- Content Inputs Container -->
+            <div class="inputs-container">
+                
+                <!-- Mode 1: URL/Text Input -->
+                <div class="input-panel active" id="panel-text">
+                    <div class="form-group">
+                        <label for="textInput">Link ou Conteúdo do QR Code</label>
+                        <textarea id="textInput" rows="4" placeholder="Insira o link (https://...) ou texto que deseja codificar..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Mode 2: PIX static input -->
+                <div class="input-panel" id="panel-pix">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="pixKeyType">Tipo de Chave</label>
+                            <select id="pixKeyType">
+                                <option value="email">E-mail</option>
+                                <option value="telefone">Telefone (com DDD)</option>
+                                <option value="cpf">CPF (apenas números)</option>
+                                <option value="cnpj">CNPJ (apenas números)</option>
+                                <option value="aleatoria">Chave Aleatória (EVP)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="pixKey">Chave PIX</label>
+                            <input type="text" id="pixKey" placeholder="pix@suaempresa.com">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="pixName">Nome do Recebedor</label>
+                            <input type="text" id="pixName" placeholder="Ex: Roberto Silva" maxlength="25">
+                        </div>
+                        <div class="form-group">
+                            <label for="pixCity">Cidade do Recebedor</label>
+                            <input type="text" id="pixCity" placeholder="Ex: Sao Paulo" maxlength="15">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="pixAmount">Valor (Opcional)</label>
+                            <input type="number" id="pixAmount" min="0" step="0.01" placeholder="R$ 0,00">
+                        </div>
+                        <div class="form-group">
+                            <label for="pixTxid">Identificador ID (Opcional)</label>
+                            <input type="text" id="pixTxid" placeholder="Ex: PEDIDO123" maxlength="25">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Stylist Settings Accordion -->
+            <div class="settings-accordion">
+                
+                <!-- Section 1: Cores -->
+                <div class="accordion-item">
+                    <button class="accordion-trigger">
+                        <span><i data-lucide="palette"></i> Cores do QR Code</span>
+                        <i data-lucide="chevron-down" class="chevron"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <div class="form-group">
+                                <label for="dotColor">Cor dos Pontos (Dados)</label>
+                                <input type="color" id="dotColor" value="#0f1115">
+                            </div>
+                            <div class="form-group">
+                                <label for="bgColor">Cor de Fundo</label>
+                                <input type="color" id="bgColor" value="#ffffff">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="eyeOuterColor">Borda dos Cantos (Olhos)</label>
+                                    <input type="color" id="eyeOuterColor" value="#0f1115">
+                                </div>
+                                <div class="form-group">
+                                    <label for="eyeInnerColor">Centro dos Cantos (Olhos)</label>
+                                    <input type="color" id="eyeInnerColor" value="#0f1115">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2: Formatos e Design -->
+                <div class="accordion-item">
+                    <button class="accordion-trigger">
+                        <span><i data-lucide="sliders"></i> Formatos e Design</span>
+                        <i data-lucide="chevron-down" class="chevron"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <div class="form-group">
+                                <label for="dotType">Estilo dos Pontos</label>
+                                <select id="dotType">
+                                    <option value="square" selected>Quadrado Tradicional</option>
+                                    <option value="dots">Pontos Arredondados</option>
+                                    <option value="rounded">Conectores Suaves</option>
+                                    <option value="extra-rounded">Design Fluido (Extra Arredondado)</option>
+                                    <option value="classy">Sofisticado (Círculos Curtos)</option>
+                                </select>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="eyeOuterType">Formato dos Olhos (Borda)</label>
+                                    <select id="eyeOuterType">
+                                        <option value="square" selected>Quadrado</option>
+                                        <option value="rounded">Arredondado</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="eyeInnerType">Formato dos Olhos (Centro)</label>
+                                    <select id="eyeInnerType">
+                                        <option value="square" selected>Quadrado</option>
+                                        <option value="rounded">Arredondado</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: Logo Central -->
+                <div class="accordion-item">
+                    <button class="accordion-trigger">
+                        <span><i data-lucide="image"></i> Logotipo Central</span>
+                        <i data-lucide="chevron-down" class="chevron"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <div class="form-group">
+                                <label>Logotipo Predefinido</label>
+                                <div class="logo-presets">
+                                    <button class="logo-preset-btn active" data-preset="none">Nenhum</button>
+                                    <button class="logo-preset-btn" data-preset="pix">PIX</button>
+                                    <button class="logo-preset-btn" data-preset="wpp">WhatsApp</button>
+                                    <button class="logo-preset-btn" data-preset="insta">Instagram</button>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="logoUpload">Fazer Upload de Logotipo (.png ou .jpg)</label>
+                                <input type="file" id="logoUpload" accept="image/*">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </aside>
+
+        <!-- Preview & Output Workspace -->
+        <main class="preview-workspace">
+            
+            <!-- Canvas Container Sheet frame -->
+            <div class="preview-card glass-effect">
+                <div class="canvas-frame">
+                    <div id="canvas-container">
+                        <!-- Instantiated by qr-code-styling in app.js -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Export controls -->
+            <div class="export-actions">
+                <div class="export-format-selector">
+                    <span>Formato de Download:</span>
+                    <button class="btn btn-secondary format-btn active" data-format="png">PNG</button>
+                    <button class="btn btn-secondary format-btn" data-format="svg">SVG</button>
+                </div>
+                <button class="btn btn-primary btn-lg shadow-glow" id="downloadBtn">
+                    <i data-lucide="download"></i> Baixar Imagem
+                </button>
+            </div>
+
+            <!-- Static PIX payload Copia e Cola panel (shows only when in PIX mode) -->
+            <div class="pix-payload-panel glass-effect" id="pixPayloadPanel" style="display: none;">
+                <div class="panel-header">
+                    <h4>Código PIX Copia e Cola</h4>
+                    <span class="badge"><i data-lucide="shield-check"></i> Seguro</span>
+                </div>
+                <div class="payload-box-wrapper">
+                    <textarea id="pixPayloadText" readonly placeholder="Insira dados válidos da chave Pix para ver o payload..."></textarea>
+                    <button class="btn btn-secondary" id="copyPixBtn" title="Copiar código PIX">
+                        <i data-lucide="copy"></i> Copiar
+                    </button>
+                </div>
+            </div>
+            
+        </main>
+    </div>
+
+    <!-- Leads Toast or Confetti notify -->
+    <div class="toast" id="successToast">
+        <div class="toast-content">
+            <i data-lucide="check-circle" class="toast-icon"></i>
+            <div class="toast-text">
+                <h4 id="toastTitle">Código Copiado!</h4>
+                <p id="toastMessage">Pronto para colar no app do banco.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
